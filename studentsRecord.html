@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h3 style="text-align:center;">📚 Library</h3>
+<a href="viewBooks.html">📖 View Books</a>
+<a href="issueBook.html">📤 Issue Book</a>
+<a href="returnBook.html">📥 Return Book</a>
+<a href="addBook.html">➕ Add Book</a>
+<a href="studentsRecord.html">👨‍🎓 Students</a>
+<a href="login.html" onclick="DB.logout()">🚪 Logout</a>
+</div>
+
+<div class="main">
+
+<div class="card">
+
+<h2>👨‍🎓 Student Records</h2>
+
+<input id="searchInput" placeholder="Search by Name or ID…"
+  oninput="filterStudents()" style="margin-bottom:14px;">
+
+<table id="studentsTable">
+<tr>
+  <th>#</th>
+  <th>Name</th>
+  <th>ID</th>
+  <th>Current Book</th>
+  <th>Total Issued</th>
+  <th>Joined</th>
+</tr>
+</table>
+
+<p id="noRecord" style="color:#888;"></p>
+
+</div>
+</div>
+
+<script src="db.js"></script>
+<script>
+let allStudents = [];
+
+function currentBookFor(studentID) {
+  const issued = JSON.parse(localStorage.getItem("lms_issued") || "[]");
+  const rec = issued.find(i => i.studentID === studentID && i.status === "issued");
+  return rec ? rec.bookName : "—";
+}
+
+function totalIssuedFor(studentID) {
+  const issued = JSON.parse(localStorage.getItem("lms_issued") || "[]");
+  return issued.filter(i => i.studentID === studentID).length;
+}
+
+function renderTable(students) {
+  const table = document.getElementById("studentsTable");
+  table.innerHTML = `
+    <tr>
+      <th>#</th><th>Name</th><th>ID</th>
+      <th>Current Book</th><th>Total Issued</th><th>Joined</th>
+    </tr>`;
+  if (students.length === 0) {
+    document.getElementById("noRecord").innerText = "No students found.";
+    return;
+  }
+  document.getElementById("noRecord").innerText = "";
+  students.forEach((s, i) => {
+    table.innerHTML += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${s.studentName}</td>
+        <td>${s.studentID}</td>
+        <td>${currentBookFor(s.studentID)}</td>
+        <td>${totalIssuedFor(s.studentID)}</td>
+        <td>${s.joinedAt || "—"}</td>
+      </tr>`;
+  });
+}
+
+function filterStudents() {
+  const q = document.getElementById("searchInput").value.toLowerCase();
+  const filtered = allStudents.filter(s =>
+    s.studentName.toLowerCase().includes(q) ||
+    s.studentID.toLowerCase().includes(q)
+  );
+  renderTable(filtered);
+}
+
+allStudents = DB.getStudents();
+renderTable(allStudents);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Return Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header">
+<h1>📚 Library Management System</h1>
+<p>Book Return &amp; Fine Management</p>
+</div>
+
+<div class="sidebar">
+<h3 style="text-align:center;">📚 Library</h3>
+<a href="viewBooks.html">📖 View Books</a>
+<a href="issueBook.html">📤 Issue Book</a>
+<a href="returnBook.html">📥 Return Book</a>
+<a href="addBook.html">➕ Add Book</a>
+<a href="studentsRecord.html">👨‍🎓 Students</a>
+<a href="login.html" onclick="DB.logout()">🚪 Logout</a>
+</div>
+
+<div class="main">
+
+<div class="card">
+
+<h2>📥 Return Book</h2>
+
+<input type="text" id="studentName" placeholder="Student Name">
+<input type="text" id="studentID"   placeholder="Student ID">
+<input type="text" id="bookName"    placeholder="Book Name">
+<input type="text" id="bookID"      placeholder="Book ID">
+
+<label><b>Issue Date</b></label><br><br>
+<input type="date" id="issueDate">
+
+<br><br>
+
+<label><b>Return Date</b></label><br><br>
+<input type="date" id="returnDate">
+
+<br><br>
+
+<button onclick="returnBook()">Return Book</button>
+
+<br><br>
+
+<p id="returnMsg"></p>
+<p id="fineMsg"></p>
+
+</div>
+</div>
+
+<script src="db.js"></script>
+<script>
+/* pre-fill logged-in user */
+const user = DB.currentUser();
+if (user) {
+  document.getElementById("studentName").value = user.name;
+  document.getElementById("studentID").value   = user.id;
+}
+/* default return date = today */
+document.getElementById("returnDate").value =
+  new Date().toISOString().split("T")[0];
+
+function returnBook() {
+  const studentID  = document.getElementById("studentID").value.trim();
+  const bookID     = document.getElementById("bookID").value.trim();
+  const returnDate = document.getElementById("returnDate").value;
+
+  const result = DB.returnBook(studentID, bookID, returnDate);
+
+  const rMsg = document.getElementById("returnMsg");
+  const fMsg = document.getElementById("fineMsg");
+
+  rMsg.style.color = result.ok ? "green" : "red";
+  rMsg.innerText   = result.msg;
+  fMsg.innerText   = "";
+
+  if (result.ok) {
+    document.getElementById("bookName").value = "";
+    document.getElementById("bookID").value   = "";
+    document.getElementById("issueDate").value = "";
+  }
+}
+</script>
+
+</body>
+</html>

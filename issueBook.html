@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Issue Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h3 style="text-align:center;">📚 Library</h3>
+<a href="viewBooks.html">📖 View Books</a>
+<a href="issueBook.html">📤 Issue Book</a>
+<a href="returnBook.html">📥 Return Book</a>
+<a href="addBook.html">➕ Add Book</a>
+<a href="studentsRecord.html">👨‍🎓 Students</a>
+<a href="login.html" onclick="DB.logout()">🚪 Logout</a>
+</div>
+
+<div class="main">
+
+<div class="card">
+<h2>📤 Issue Book</h2>
+
+<input id="studentName" placeholder="Student Name">
+<input id="studentID"   placeholder="Student ID">
+<input id="bookID"      placeholder="Book ID">
+<input id="issueDate"   type="date">
+
+<button onclick="issueBook()">Issue Book</button>
+
+<p id="issueMsg"></p>
+
+<p>⚠️ Fine after 10 days: Rs 500</p>
+</div>
+
+</div>
+
+<script src="db.js"></script>
+<script>
+/* pre-fill logged-in user */
+const user = DB.currentUser();
+if (user) {
+  document.getElementById("studentName").value = user.name;
+  document.getElementById("studentID").value   = user.id;
+}
+/* default today */
+document.getElementById("issueDate").value =
+  new Date().toISOString().split("T")[0];
+
+function issueBook() {
+  const studentName = document.getElementById("studentName").value.trim();
+  const studentID   = document.getElementById("studentID").value.trim();
+  const bookID      = document.getElementById("bookID").value.trim();
+  const issueDate   = document.getElementById("issueDate").value;
+
+  const result = DB.issueBook(studentName, studentID, bookID, issueDate);
+  const msg = document.getElementById("issueMsg");
+  msg.style.color = result.ok ? "green" : "red";
+  msg.innerText   = result.msg;
+
+  if (result.ok) {
+    document.getElementById("bookID").value = "";
+  }
+}
+</script>
+
+</body>
+</html>

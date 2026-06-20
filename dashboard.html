@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h3 style="text-align:center;">📚 Library</h3>
+<a href="viewBooks.html">📖 View Books</a>
+<a href="issueBook.html">📤 Issue Book</a>
+<a href="returnBook.html">📥 Return Book</a>
+<a href="addBook.html">➕ Add Book</a>
+<a href="studentsRecord.html">👨‍🎓 Students</a>
+<a href="login.html" onclick="DB.logout()">🚪 Logout</a>
+</div>
+
+<div class="dashboard-main">
+
+  <div class="top-bar">
+    <div>
+      <h1>📚 Library Dashboard</h1>
+      <p>Manage books, students and records efficiently.</p>
+      <span class="status">🟢 System Online</span>
+    </div>
+    <div class="datetime">
+      <h2 id="time"></h2>
+      <p  id="date"></p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card blue">
+      <h2 id="cTotalBooks">–</h2>
+      <p>📚 Total Books</p>
+    </div>
+    <div class="card green">
+      <h2 id="cStudents">–</h2>
+      <p>👨‍🎓 Students</p>
+    </div>
+    <div class="card orange">
+      <h2 id="cIssued">–</h2>
+      <p>📖 Issued Books</p>
+    </div>
+    <div class="card purple">
+      <h2 id="cReturned">–</h2>
+      <p>🔄 Returned Books</p>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="activity-box">
+      <h3>🕒 Recent Activity</h3>
+      <div id="activityList"></div>
+    </div>
+
+    <div class="summary-box">
+      <h3>📊 Today's Summary</h3>
+      <div class="summary-item">Books Issued    <span id="sIssued">–</span></div>
+      <div class="summary-item">Books Returned  <span id="sReturned">–</span></div>
+      <div class="summary-item">New Students    <span id="sStudents">–</span></div>
+      <div class="summary-item">Pending Returns <span id="sPending">–</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+/* ── clock ── */
+function tick() {
+  const now = new Date();
+  document.getElementById("time").innerText = now.toLocaleTimeString();
+  document.getElementById("date").innerText = now.toDateString();
+}
+setInterval(tick, 1000); tick();
+
+/* ── stats ── */
+const s = DB.getStats();
+document.getElementById("cTotalBooks").innerText = s.totalBooks;
+document.getElementById("cStudents").innerText   = s.totalStudents;
+document.getElementById("cIssued").innerText     = s.issuedBooks;
+document.getElementById("cReturned").innerText   = s.returnedBooks;
+document.getElementById("sIssued").innerText     = s.todayIssued;
+document.getElementById("sReturned").innerText   = s.todayReturned;
+document.getElementById("sStudents").innerText   = s.newStudents;
+document.getElementById("sPending").innerText    = s.pending;
+
+/* ── activity feed ── */
+const acts = DB.getActivity();
+const al   = document.getElementById("activityList");
+if (acts.length === 0) {
+  al.innerHTML = '<div class="activity-item">No activity yet.</div>';
+} else {
+  al.innerHTML = acts.slice(0, 8)
+    .map(a => `<div class="activity-item">${a.msg} <small style="color:#999;float:right">${a.time}</small></div>`)
+    .join("");
+}
+</script>
+
+<style>
+.top-bar{display:flex;justify-content:space-between;align-items:center;
+  background:#fff;padding:18px 24px;border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);margin-bottom:20px;}
+.status{background:#d4edda;color:#155724;padding:5px 12px;
+  border-radius:20px;font-size:13px;display:inline-block;margin-top:8px;}
+.cards{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+.cards .card{flex:1;min-width:140px;text-align:center;}
+.card.blue  {border-top:4px solid #2196f3;}
+.card.green {border-top:4px solid #4caf50;}
+.card.orange{border-top:4px solid #ff9800;}
+.card.purple{border-top:4px solid #9c27b0;}
+.cards .card h2{font-size:2rem;margin:8px 0 4px;}
+.dashboard-grid{display:flex;gap:16px;}
+.activity-box,.summary-box{flex:1;background:#fff;padding:18px;
+  border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.activity-item{padding:10px;border-bottom:1px solid #f0e8e0;font-size:14px;}
+.summary-item{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0e8e0;font-size:14px;}
+.summary-item span{font-weight:bold;background:#a67c52;color:#fff;
+  padding:2px 10px;border-radius:12px;}
+.datetime{text-align:right;}
+</style>
+
+</body>
+</html>

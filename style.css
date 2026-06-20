@@ -1,0 +1,313 @@
+body{
+margin:0;
+font-family: Georgia, serif;
+background:#f7f6ee;
+color:#2b2b2b;
+}
+
+/* HEADER (colorful gradient) */
+.header{
+background:linear-gradient(135deg,#2b1d0e,#a67c52,#f5e6d3,#e8b4cb);
+color:#1a1a1a;
+text-align:center;
+padding:18px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* LOGIN BOX */
+.login-box{
+width:340px;
+margin:90px auto;
+background:#ffffff;
+padding:25px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+/* INPUT */
+input{
+width:92%;
+padding:10px;
+margin:8px;
+border:1px solid #cbb9a8;
+border-radius:6px;
+font-family: Georgia, serif;
+font-size:14px;
+}
+
+/* BUTTON (pink + brown mix) */
+button{
+width:95%;
+padding:10px;
+background:#a67c52;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-family: Georgia, serif;
+font-size:15px;
+transition:0.3s;
+}
+
+button:hover{
+background:#e8b4cb;
+color:#2b1d0e;
+}
+
+/* SIDEBAR (dark brown theme) */
+.sidebar{
+width:250px;
+height:100vh;
+background:#2b1d0e;
+position:fixed;
+color:white;
+padding-top:20px;
+text-align:center;
+left: 0;
+top:0;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+color:#f5e6d3;
+text-decoration:none;
+font-size:15px;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:#e8b4cb;
+color:#2b1d0e;
+}
+
+/* MAIN AREA */
+.main{
+margin-left:250px;
+padding:20px;
+text-align:center;
+}
+
+/* CARD */
+.card{
+background:#ffffff;
+padding:18px;
+margin:12px 0;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+font-size:15px;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+background:#fff;
+font-size:14px;
+}
+
+th,td{
+border:1px solid #d6c3b0;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#a67c52;
+color:white;
+}
+
+/* SEARCH BOX */
+.search{
+width:320px;
+padding:9px;
+margin-bottom:10px;
+border-radius:6px;
+border:1px solid #cbb9a8;
+font-family: Georgia, serif;
+}
+
+/* TEXT SIZE BALANCE */
+h1,h2,h3{
+font-family: Georgia, serif;
+font-weight:bold;
+}
+
+p{
+font-size:14px;
+}body{
+margin:0;
+font-family: Georgia, serif;
+background:#f7f3ee;
+color:#2b2b2b;
+}
+
+/* HEADER (colorful gradient) */
+.header{
+background:linear-gradient(135deg,#2b1d0e,#a67c52,#f5e6d3,#e8b4cb);
+color:#1a1a1a;
+text-align:center;
+padding:18px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* LOGIN BOX */
+.login-box{
+width:340px;
+margin:90px auto;
+background:#ffffff;
+padding:25px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+/* INPUT */
+input{
+width:92%;
+padding:10px;
+margin:8px;
+border:1px solid #cbb9a8;
+border-radius:6px;
+font-family: Georgia, serif;
+font-size:14px;
+}
+
+/* BUTTON (pink + brown mix) */
+button{
+width:95%;
+padding:10px;
+background:#a67c52;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-family: Georgia, serif;
+font-size:15px;
+transition:0.3s;
+}
+
+button:hover{
+background:#e8b4cb;
+color:#2b1d0e;
+}
+
+/* SIDEBAR (dark brown theme) */
+.sidebar{
+width:220px;
+height:100vh;
+background:#2b1d0e;
+position:fixed;
+color:white;
+padding-top:20px;
+text-align:center;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+color:#f5e6d3;
+text-decoration:none;
+font-size:15px;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:#e8b4cb;
+color:#2b1d0e;
+}
+
+/* MAIN AREA */
+.main{
+margin-left:230px;
+padding:25px;
+text-align:center;
+}
+
+/* CARD */
+.card{
+background:#ffffff;
+padding:18px;
+margin:12px 0;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+font-size:15px;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+background:#fff;
+font-size:14px;
+}
+
+th,td{
+border:1px solid #d6c3b0;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#a67c52;
+color:white;
+}
+
+/* SEARCH BOX */
+.search{
+width:320px;
+padding:9px;
+margin-bottom:10px;
+border-radius:6px;
+border:1px solid #cbb9a8;
+font-family: Georgia, serif;
+}
+
+/* TEXT SIZE BALANCE */
+h1,h2,h3{
+font-family: Georgia, serif;
+font-weight:bold;
+}
+
+p{
+font-size:14px;
+}
+.availableMsg{
+color:green;
+font-weight:bold;
+font-size:18px;
+margin-top:10px;
+}
+
+.notAvailableMsg{
+color:red;
+font-weight:bold;
+font-size:18px;
+margin-top:10px;
+}
+.sidebar{
+  width: 250px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+}
+
+.dashboard-main{
+  margin-left: 250px;
+  padding: 20px;
+  width: calc(100% - 250px);
+  box-sizing: border-box;
+}
+/* ── extra layout for pages with header + sidebar ── */
+body:has(.sidebar) .header {
+  margin-left: 250px;
+}
+body:has(.sidebar) .main {
+  margin-left: 250px;
+  padding: 20px;
+  text-align: center;
+}

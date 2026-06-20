@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Books - Library System</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.available     { color: green; font-weight: bold; }
+.not-available { color: red;   font-weight: bold; }
+.selected      { background: #e8b4cb !important; }
+.del-btn       { background:#e74c3c;color:#fff;border:none;padding:4px 10px;
+                 border-radius:5px;cursor:pointer;width:auto;font-size:13px; }
+.del-btn:hover { background:#c0392b; }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>📚 Library Management System</h1>
+<p>Search • Select • Issue Books System</p>
+</div>
+
+<div class="sidebar">
+<h3 style="text-align:center;">📚 Library</h3>
+<a href="viewBooks.html">📖 View Books</a>
+<a href="issueBook.html">📤 Issue Book</a>
+<a href="returnBook.html">📥 Return Book</a>
+<a href="addBook.html">➕ Add Book</a>
+<a href="studentsRecord.html">👨‍🎓 Students</a>
+<a href="login.html" onclick="DB.logout()">🚪 Logout</a>
+</div>
+
+<div class="main">
+
+<h2 id="bookHeading">📖 Available Books</h2>
+
+<!-- SEARCH SECTION -->
+<div class="card">
+<h3>🔍 Search Book</h3>
+<input id="searchName" placeholder="Enter Book Name">
+<input id="searchID"   placeholder="Enter Book ID">
+<button onclick="applySearch()">Search</button>
+<button onclick="resetSearch()" style="background:#888;">Reset</button>
+<p id="searchResult"></p>
+</div>
+
+<!-- BOOK TABLE -->
+<div class="card">
+
+<table id="bookTable">
+<tr>
+  <th>Select</th>
+  <th>Serial No</th>
+  <th>Book Name</th>
+  <th>Book ID</th>
+  <th>Author</th>
+  <th>Issued Count</th>
+  <th>Status</th>
+  <th>Action</th>
+</tr>
+</table>
+
+<br>
+<button onclick="selectBook()">✔️ Select Book</button>
+<p id="msg"></p>
+
+</div>
+
+<!-- FEEDBACK SECTION -->
+<div class="card">
+<h3>📝 Feedback Before Logout</h3>
+<textarea id="feedback" rows="4" style="width:95%;padding:10px;"></textarea>
+<br><br>
+<button onclick="submitFeedback()">Submit Feedback</button>
+<p id="fbmsg"></p>
+</div>
+
+</div>
+
+<script src="db.js"></script>
+<script>
+let allBooks = [];
+
+function buildTable(books) {
+  const table = document.getElementById("bookTable");
+  table.innerHTML = `
+    <tr>
+      <th>Select</th><th>Serial No</th><th>Book Name</th>
+      <th>Book ID</th><th>Author</th><th>Issued Count</th>
+      <th>Status</th><th>Action</th>
+    </tr>`;
+  books.forEach((b, i) => {
+    const cnt = DB.issuedCount(b.bookID);
+    const avail = cnt === 0;
+    table.innerHTML += `
+      <tr>
+        <td><input type="radio" name="book" value="${b.bookID}"></td>
+        <td>${i + 1}</td>
+        <td>${b.bookName}</td>
+        <td>${b.bookID}</td>
+        <td>${b.author}</td>
+        <td>${cnt}</td>
+        <td class="${avail ? 'available' : 'not-available'}">${avail ? 'Available' : 'Not Available'}</td>
+        <td><button class="del-btn" onclick="deleteBook('${b.bookID}')">🗑 Delete</button></td>
+      </tr>`;
+  });
+  document.getElementById("bookHeading").innerText =
+    `📖 Available Books (${books.length} Records)`;
+}
+
+function loadBooks() {
+  allBooks = DB.getBooks();
+  buildTable(allBooks);
+}
+
+function applySearch() {
+  const name = document.getElementById("searchName").value.toLowerCase();
+  const id   = document.getElementById("searchID").value.toLowerCase();
+  const filtered = allBooks.filter(b =>
+    b.bookName.toLowerCase().includes(name) &&
+    b.bookID.toLowerCase().includes(id)
+  );
+  buildTable(filtered);
+  document.getElementById("searchResult").innerText =
+    `Found ${filtered.length} result(s)`;
+}
+
+function resetSearch() {
+  document.getElementById("searchName").value = "";
+  document.getElementById("searchID").value   = "";
+  document.getElementById("searchResult").innerText = "";
+  buildTable(allBooks);
+}
+
+function deleteBook(bookID) {
+  if (!confirm(`Delete book ${bookID}?`)) return;
+  const result = DB.deleteBook(bookID);
+  alert(result.msg);
+  if (result.ok) loadBooks();
+}
+
+function selectBook() {
+  const radios = document.getElementsByName("book");
+  let found = false;
+  for (const r of radios) {
+    if (r.checked) {
+      document.getElementById("msg").innerText = `✔️ Book "${r.value}" Selected!`;
+      found = true; break;
+    }
+  }
+  if (!found) document.getElementById("msg").innerText = "⚠️ Please select a book first!";
+}
+
+function submitFeedback() {
+  const fb = document.getElementById("feedback").value;
+  if (!fb) {
+    document.getElementById("fbmsg").innerText = "⚠️ Please write feedback first!";
+  } else {
+    document.getElementById("fbmsg").innerText = "✔️ Feedback submitted successfully!";
+    document.getElementById("feedback").value  = "";
+  }
+}
+
+loadBooks();
+</script>
+
+</body>
+</html>

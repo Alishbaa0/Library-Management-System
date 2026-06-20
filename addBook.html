@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h3 style="text-align:center;">📚 Library</h3>
+<a href="viewBooks.html">📖 View Books</a>
+<a href="issueBook.html">📤 Issue Book</a>
+<a href="returnBook.html">📥 Return Book</a>
+<a href="addBook.html">➕ Add Book</a>
+<a href="studentsRecord.html">👨‍🎓 Students</a>
+<a href="login.html" onclick="DB.logout()">🚪 Logout</a>
+</div>
+
+<div class="main">
+
+<div class="card">
+<h2>➕ Add New Book</h2>
+
+<input id="bookName" placeholder="Book Name">
+<input id="author"   placeholder="Author">
+<input id="bookID"   placeholder="Book ID (e.g. B201)">
+
+<button onclick="addBook()">Add Book</button>
+
+<p id="addmsg"></p>
+</div>
+
+</div>
+
+<script src="db.js"></script>
+<script>
+function addBook() {
+  const bookName = document.getElementById("bookName").value.trim();
+  const author   = document.getElementById("author").value.trim();
+  const bookID   = document.getElementById("bookID").value.trim();
+
+  const result = DB.addBook(bookName, author, bookID);
+  const msg = document.getElementById("addmsg");
+  msg.style.color = result.ok ? "green" : "red";
+  msg.innerText   = result.msg;
+
+  if (result.ok) {
+    document.getElementById("bookName").value = "";
+    document.getElementById("author").value   = "";
+    document.getElementById("bookID").value   = "";
+  }
+}
+</script>
+
+</body>
+</html>
